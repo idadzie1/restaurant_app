@@ -23,10 +23,12 @@ app.use('/uploads', express.static(__dirname + '/uploads'));
 
 const userRoutes = require("./routes/userRoutes");
 const restaurantRoutes = require("./routes/restuarantRoutes");
+const contactFormRoute = require("./routes/contactFormRoute");
 const {notFound, errorHandler} = require("./middleware/errorMiddleWare") 
 
 app.use('/api/users', userRoutes);
 app.use('/api/restaurants', restaurantRoutes);
+app.use('/api/contact', contactFormRoute);
 app.use(notFound)
 app.use(errorHandler)
 
