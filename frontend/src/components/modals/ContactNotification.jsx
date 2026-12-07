@@ -1,5 +1,7 @@
 import React from 'react'
 
+
+// Using this same modal for account deletion. 
 const ContactNotification = ({response, onclick}) => {
   return (
     <div className='confirmation-modal'>

@@ -1,11 +1,12 @@
 const User = require("../models/userModel");
+const Restaurant = require("../models/restaurantModel");
 const bcrypt = require("bcryptjs");
 const HttpError = require("../models/errorModel");
 const jwt = require("jsonwebtoken");
 const fs = require("fs");
 const path = require("path");
 const { v4: uuid } = require("uuid");
-const { v2: cloudinary } = require("cloudinary");
+const cloudinary = require("../config/cloudinary");
 const { getCloudinaryPublicId } = require("../utils/cloudinaryUtils");
 
 // ========= Register new user ============
@@ -14,10 +15,14 @@ const { getCloudinaryPublicId } = require("../utils/cloudinaryUtils");
 
 const registerUser = async (req, res, next) => {
     try {
-        const { firstName, lastName, email, telephone, password, cfmpassword } = req.body;
+        const { firstName, lastName, email, telephone, password, cfmpassword, agree } = req.body;
         if (!firstName || !lastName || !email || !telephone || !password) {
             return next(new HttpError("Fill in all fields", 422))
         }
+
+        if (agree !== true) {
+            return next(new HttpError("You must accept the terms and conditions", 422 ));
+            }
 
         //use regex to validate email later
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -50,7 +55,7 @@ const registerUser = async (req, res, next) => {
         const salt = await bcrypt.genSalt(10)
         const hashedPass = await bcrypt.hash(password, salt)
 
-        const newUser = await User.create({ firstName, lastName, email: newEmail, telephone, password: hashedPass })
+        const newUser = await User.create({ firstName, lastName, email: newEmail, telephone, password: hashedPass, agree})
         res.status(201).json(`new user ${newUser.email} and name ${newUser.firstName} registered`)
 
 
@@ -316,17 +321,57 @@ const changePassword = async (req, res, next)=>{
 
 
 const deleteUserAcctsAndRecords= async (req, res, next)=>{
-    // find user which is the currebt user
-    // find all user's restaurants records posts if any and delete them all and photos in cloudinary
-    // delete user all user records and profile photo in cloudinary
-    // if user had no resturants records proceed to user records and delete all user records and delete profile pgoto from cloudinary
     try {
-         const findUser = await User.findById(req.user.id)
-    } catch (error) {
-        
-    }
-   
+        const user = await User.findById(req.user.id);
+        if (!user) {
+            return next(new HttpError("User not found", 404));
+        }
 
+        const restaurants = await Restaurant.find({ creator: user._id });
+        const claimedRestaurants = await Restaurant.find({
+            claimedBy: user._id,
+            creator: { $ne: user._id }
+        });
+
+        for (const restaurant of restaurants) {
+            await cloudinary.api.delete_resources_by_prefix(
+                `restaurant-app/restaurants/${restaurant._id}/`
+            );
+        }
+
+        if (user.profilePic) {
+            const profilePublicId = getCloudinaryPublicId(user.profilePic);
+            await cloudinary.uploader.destroy(profilePublicId);
+        }
+
+        if (claimedRestaurants.length > 0) {
+            await Restaurant.updateMany(
+                { _id: { $in: claimedRestaurants.map((restaurant) => restaurant._id) } },
+                {
+                    $set: {
+                        claimed: false,
+                        claimedBy: null,
+                        claimer: null,
+                        approvalStatus: "approved",
+                        confirm: false,
+                        acknowledgement: false
+                    }
+                }
+            );
+        }
+
+        if (restaurants.length > 0) {
+            await Restaurant.deleteMany({
+                _id: { $in: restaurants.map((restaurant) => restaurant._id) }
+            });
+        }
+
+        await User.deleteOne({ _id: user._id });
+        res.status(200).json({ message: "Account and associated records deleted successfully" });
+    } catch (error) {
+        return next(new HttpError(error.message));
+    }
 }
 
-module.exports = { registerUser, loginUser, getUser, changeAvatar, editUser, allUsers, changePassword }
+
+module.exports = { registerUser, loginUser, getUser, changeAvatar, editUser, allUsers, changePassword, deleteUserAcctsAndRecords }

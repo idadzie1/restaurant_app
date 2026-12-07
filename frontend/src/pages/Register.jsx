@@ -11,7 +11,7 @@ const Register = () => {
     telephone: '',
     password:'',
     cfmpassword:'',
-    agree:''
+    agree:false
   })
 
   const [errorMessage, setErrorMessage]=useState('');
@@ -51,7 +51,7 @@ const Register = () => {
     const registerUser = async (e)=>{
       e.preventDefault();       
       setErrorMessage('');
-      console.log(import.meta.env.VITE_REACT_APP_BASE_URL)
+      
       
       try {
 

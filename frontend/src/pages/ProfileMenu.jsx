@@ -3,11 +3,13 @@ import { Link } from 'react-router-dom'
 import { useState, useContext, useEffect, useRef } from 'react';
 import { DialogboxContext } from '../context/dialogboxContext';
 
+
 const ProfileMenu = ({click, showProfileMenu, setShowProfileMenu, arrowRef}) => {
         
-    const { dialog, setDialog } = useContext(DialogboxContext)       
-        const menuProfileRef = useRef(null);
-        // const arrowRef = useRef(null);
+    const { dialog, setDialog, response, setResponse } = useContext(DialogboxContext)
+           
+        const menuProfileRef = useRef(null);     
+        
 
     useEffect(() => {
         const handleClickOutside = (e) => {
@@ -23,12 +25,13 @@ const ProfileMenu = ({click, showProfileMenu, setShowProfileMenu, arrowRef}) => 
         };
     }, [setShowProfileMenu, arrowRef]);
 
-  
+      
 
-
-  return (
+  return (    
     <>
+     
     { showProfileMenu  && <div className='profile' ref={menuProfileRef}>
+           
         <ul className='profile-menu'>
             <Link to='/changeprofilepicture'>
                 <li onClick={click}>Change Profle Pic</li>
@@ -42,15 +45,17 @@ const ProfileMenu = ({click, showProfileMenu, setShowProfileMenu, arrowRef}) => 
                 <li onClick={click}>Log Out</li> 
             </Link>            
 
-            <Link className='account-delete' to='/'>
+            <Link className='account-delete'>
+               
                  <li onClick={()=> {
-                    {click}
+                    click()                    
                     setDialog(true)
+                    setShowProfileMenu(false);                    
                  }}>Delete Account</li>   
-            </Link>      
+            </Link>             
 
         </ul>      
-    </div>}
+    </div>}    
     </>
   )
 }
