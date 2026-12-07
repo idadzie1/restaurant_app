@@ -16,7 +16,7 @@ const DialogboxProvider = ({ children }) => {
         console.log("function call")
         setLoading(true);
         try {
-            const response = await fetch(`${import.meta.env.VITE_REACT_APP_BASE_LOCAL_URL}/users/delete-account`, {
+            const response = await fetch(`${import.meta.env.VITE_REACT_APP_BASE_URL}/users/delete-account`, {
                 method:'DELETE',
                 headers: {
                           Authorization: `Bearer ${token}`
