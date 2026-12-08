@@ -13,8 +13,9 @@ const DialogboxProvider = ({ children }) => {
     const token = currentUser?.token;
 
     const handleDeletAccount = async()=>{
-        console.log("function call")
+        
         setLoading(true);
+        setErrorMessage("");
         try {
             const response = await fetch(`${import.meta.env.VITE_REACT_APP_BASE_URL}/users/delete-account`, {
                 method:'DELETE',
@@ -24,18 +25,18 @@ const DialogboxProvider = ({ children }) => {
             })
 
             const data = await response.json();
-            console.log(data)
+            
             if(!response.ok){
-                setErrorMessage(data.message);
-                return
+                setErrorMessage(data.message || "Account deletion failed.");
+                return false;
             }
 
             setResponse(data.message)
-            
+            return true
             
         } catch (error) {
-            setErrorMessage(error.message)
-            return
+            setErrorMessage(error.message || "An unexpected error occurred.");
+            return false;
             
         } finally{
             setLoading(false)
@@ -43,9 +44,7 @@ const DialogboxProvider = ({ children }) => {
         
     }
 
-    // if(loading){
-    //     return <Loader />
-    // }
+   
 
     return(
         <DialogboxContext.Provider value={{ dialog, setDialog, response, setResponse, loading, errorMessage, handleDeletAccount}}>
