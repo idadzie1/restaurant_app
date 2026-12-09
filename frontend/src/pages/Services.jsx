@@ -46,8 +46,8 @@ const Services = () => {
                 </div>
                 <h5>Personal portfolio websites</h5>
                 <div className="anchor-buttons">
-                    <a href="" target='_blank'>GitHub</a>
-                    <a href="" target='_blank'>Live Demo</a>
+                    <a href="https://github.com/idadzie1/profile" target='_blank'>GitHub</a>
+                    <a href="https://idadzie1.github.io/profile" target='_blank'>Live Demo</a>
                 </div>
             </div>
 
@@ -57,8 +57,8 @@ const Services = () => {
                 </div>
                 <h5>Business and corporate websites</h5>
                 <div className="anchor-buttons">
-                    <a href="" target='_blank'>GitHub</a>
-                    <a href="" target='_blank'>Live Demo</a>
+                    <a href="https://github.com/idadzie1/hospital" target='_blank'>GitHub</a>
+                    <a href="https://idadzie1.github.io/hospital" target='_blank'>Live Demo</a>
                 </div>
             </div>
 
@@ -68,8 +68,8 @@ const Services = () => {
                 </div>
                 <h5>Non-profit and NGO websites</h5>
                 <div className="anchor-buttons">
-                    <a href="" target='_blank'>GitHub</a>
-                    <a href="" target='_blank'>Live Demo</a>
+                    <a href="https://github.com/idadzie1/NGOWebsite" target='_blank'>GitHub</a>
+                    <a href="https://idadzie1.github.io/NGOWebsite" target='_blank'>Live Demo</a>
                 </div>
             </div>
 
@@ -79,8 +79,8 @@ const Services = () => {
                 </div>
                 <h5>Business and corporate websites</h5>
                 <div className="anchor-buttons">
-                    <a href="" target='_blank'>GitHub</a>
-                    <a href="" target='_blank'>Live Demo</a>
+                    <a href="https://github.com/idadzie1/generic" target='_blank'>GitHub</a>
+                    <a href="https://idadzie1.github.io/generic" target='_blank'>Live Demo</a>
                 </div>
             </div>
 
